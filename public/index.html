@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Focus Prioritizer</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg"></div>
+    <main class="app">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">AI-Only Prioritizer</p>
+          <h1>Pick one thing. Then win the day.</h1>
+          <p class="sub">
+            Drop in your tasks, set your working window, and let the AI build a
+            ranked list plus a realistic today-only schedule.
+          </p>
+        </div>
+        <div class="pill">One Thing Now mode available</div>
+      </header>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Your tasks</h2>
+          <button id="addTask" class="ghost">+ Add task</button>
+        </div>
+        <div id="taskList" class="task-list"></div>
+      </section>
+
+      <section class="panel two-col">
+        <div>
+          <h2>Today window</h2>
+          <div class="field-grid">
+            <label>
+              Start
+              <input type="time" id="startTime" value="09:00" />
+            </label>
+            <label>
+              End
+              <input type="time" id="endTime" value="17:00" />
+            </label>
+            <label>
+              Focus (min)
+              <input type="number" id="focusMinutes" min="15" step="5" value="60" />
+            </label>
+            <label>
+              Break (min)
+              <input type="number" id="breakMinutes" min="0" step="5" value="10" />
+            </label>
+          </div>
+        </div>
+        <div>
+          <h2>Output style</h2>
+          <div class="toggle-group">
+            <label class="toggle">
+              <input type="radio" name="mode" value="full" checked />
+              <span>Ranked list + schedule</span>
+            </label>
+            <label class="toggle">
+              <input type="radio" name="mode" value="one" />
+              <span>One Thing Now</span>
+            </label>
+          </div>
+          <button id="run" class="primary">Prioritize</button>
+          <p class="hint">Tip: add quick notes like “due tomorrow” or “needs high focus.”</p>
+        </div>
+      </section>
+
+      <section class="panel results" id="results">
+        <div class="panel-header">
+          <h2>Results</h2>
+          <button id="copy" class="ghost">Copy summary</button>
+        </div>
+        <div id="oneThing" class="one-thing"></div>
+        <div class="split">
+          <div>
+            <h3>Ranked list</h3>
+            <ol id="ranked"></ol>
+          </div>
+          <div>
+            <h3>Today schedule</h3>
+            <div id="schedule" class="schedule"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <template id="taskTemplate">
+      <div class="task-card">
+        <input class="title" placeholder="Task title" />
+        <input class="due" type="date" />
+        <select class="energy">
+          <option value="">Energy</option>
+          <option>Low</option>
+          <option>Medium</option>
+          <option>High</option>
+        </select>
+        <input class="estimate" type="number" min="5" step="5" placeholder="Estimate (min)" />
+        <input class="notes" placeholder="Notes (deadline, dependencies, etc.)" />
+        <button class="remove" title="Remove">Remove</button>
+      </div>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
